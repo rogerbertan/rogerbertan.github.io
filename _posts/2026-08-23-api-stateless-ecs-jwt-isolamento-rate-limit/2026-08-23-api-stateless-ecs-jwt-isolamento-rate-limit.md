@@ -2,6 +2,7 @@
 title: "API stateless no ECS: JWT, isolamento de dados e rate limiting"
 description: "Como rodar duas tasks atrás de um load balancer determinou o desenho da autenticação, do isolamento por usuário e do limite de tentativas de login"
 date: 2026-08-23 10:00:00 -0300
+ref: api-stateless-ecs
 categories: [Backend, Arquitetura]
 tags: [java, spring-boot, jwt, spring-security, aws, ecs, seguranca]
 image:

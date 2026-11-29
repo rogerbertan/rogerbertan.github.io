@@ -152,12 +152,26 @@ collections:
 defaults:
   - scope:
       path: ""
+    values:
+      lang: pt-BR
+  - scope:
+      path: "en"
+    values:
+      lang: en
+  - scope:
+      path: ""
       type: posts
     values:
       layout: post
       comments: true
       toc: true
       permalink: /posts/:title/
+  - scope:
+      path: "_posts/en"
+      type: posts
+    values:
+      lang: en
+      permalink: /en/posts/:title/
   - scope:
       path: _drafts
     values:
