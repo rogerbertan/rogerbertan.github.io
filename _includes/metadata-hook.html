@@ -1,0 +1,29 @@
+{% comment %}
+  Hook vazio do Chirpy, incluido no fim do <head>.
+
+  So emite quando a pagina tem traducao: hreflang apontando para uma pagina
+  sem par seria um sinal falso para o buscador.
+{% endcomment %}
+{% include i18n/alternate.html lang=lang %}
+
+{% if i18n_alt_url %}
+  {% if lang == 'en' %}
+    {% assign i18n_pt_url = i18n_alt_url %}
+    {% assign i18n_en_url = page.url %}
+  {% else %}
+    {% assign i18n_pt_url = page.url %}
+    {% assign i18n_en_url = i18n_alt_url %}
+  {% endif %}
+
+  <link rel="alternate" hreflang="pt-BR" href="{{ i18n_pt_url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ i18n_en_url | absolute_url }}">
+  <link rel="alternate" hreflang="x-default" href="{{ i18n_pt_url | absolute_url }}">
+  <meta property="og:locale:alternate" content="{{ site.data.i18n[i18n_other].og_locale }}">
+{% endif %}
+
+<link
+  rel="alternate"
+  type="application/atom+xml"
+  title="{{ site.title }} ({{ site.data.i18n[lang].short }})"
+  href="{{ site.data.i18n[lang].prefix | append: '/feed.xml' | relative_url }}"
+>

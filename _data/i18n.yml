@@ -1,0 +1,13 @@
+pt-BR:
+  prefix: ""
+  short: PT
+  switch_label: Ler em português
+  og_locale: pt_BR
+
+en:
+  prefix: /en
+  short: EN
+  tagline: Backend, architecture and what I learn along the way
+  description: Personal blog about software engineering.
+  switch_label: Read in English
+  og_locale: en_US

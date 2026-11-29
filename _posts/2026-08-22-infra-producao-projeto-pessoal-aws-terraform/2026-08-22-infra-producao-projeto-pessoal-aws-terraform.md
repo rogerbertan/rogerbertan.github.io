@@ -2,6 +2,7 @@
 title: "Infra de produção em projeto pessoal: OIDC, Terraform e o custo real da AWS"
 description: "Pipeline sem Access Key salva em secret, o paradoxo de bootstrap do Terraform e a conta de US$100 que chega mesmo com zero tráfego"
 date: 2026-08-22 10:00:00 -0300
+ref: infra-aws-terraform
 categories: [Backend, Arquitetura]
 tags: [aws, terraform, oidc, ecs, ci-cd, seguranca, devops]
 image:

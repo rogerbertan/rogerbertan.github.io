@@ -1,0 +1,7 @@
+---
+layout: compress
+swcache: true
+# Sobrescreve o indice do tema (jekyll-theme-chirpy v7.6.0).
+---
+
+{% include i18n/search-data.json lang='pt-BR' %}

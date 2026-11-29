@@ -275,3 +275,90 @@
     @include code-github-dark;
   }
 }
+
+/* O #topbar do tema distribui os filhos com justify-content-between; sem o
+   margin-left auto o seletor ficaria solto no meio da barra.
+
+   Quando a busca abre no mobile, o JS do tema poe .d-none no titulo, mas nao
+   conhece o seletor. */
+
+#lang-switch {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  margin-right: 0.75rem;
+  padding: 2px;
+  border: 1px solid var(--search-border-color);
+  border-radius: 1rem;
+  background: var(--main-bg);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+
+  .lang-option {
+    padding: 0.3rem 0.6rem;
+    border-radius: 1rem;
+    color: var(--text-muted-color);
+    text-decoration: none;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  a.lang-option:hover,
+  a.lang-option:focus-visible {
+    color: var(--link-color);
+  }
+
+  .active {
+    color: var(--topbar-text-color);
+    background-color: var(--search-border-color);
+  }
+}
+
+#topbar-title.d-none ~ #lang-switch {
+  display: none;
+}
+
+.post-translation {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.3rem;
+  border: 1px solid var(--search-border-color);
+  border-radius: 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted-color);
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+
+  .post-translation-code {
+    padding: 0.2rem 0.5rem;
+    border-radius: 1rem;
+    background-color: var(--search-border-color);
+    color: var(--topbar-text-color);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+
+  i {
+    font-size: 0.75rem;
+    transition: transform 0.15s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--link-color);
+    border-color: var(--link-color);
+
+    i {
+      transform: translateX(2px);
+    }
+  }
+}
