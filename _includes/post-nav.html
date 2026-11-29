@@ -1,0 +1,56 @@
+<!-- Navigation buttons at the bottom of the post. -->
+
+{% comment %}
+  Copiado de jekyll-theme-chirpy v7.6.0 (_includes/post-nav.html).
+  page.previous/page.next do Jekyll andam por todos os posts, sem filtro de
+  idioma.
+{% endcomment %}
+
+{% assign lang_posts = site.posts | where: 'lang', include.lang %}
+{% assign nav_previous = nil %}
+{% assign nav_next = nil %}
+
+{% for post in lang_posts %}
+  {% if post.url == page.url %}
+    {% assign older_index = forloop.index0 | plus: 1 %}
+    {% assign nav_previous = lang_posts[older_index] %}
+    {% unless forloop.first %}
+      {% assign newer_index = forloop.index0 | minus: 1 %}
+      {% assign nav_next = lang_posts[newer_index] %}
+    {% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+<nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
+  {% assign previous = site.data.locales[include.lang].post.button.previous %}
+  {% assign next = site.data.locales[include.lang].post.button.next %}
+
+  {% if nav_previous.url %}
+    <a
+      href="{{ site.baseurl }}{{ nav_previous.url }}"
+      class="btn btn-outline-primary"
+      aria-label="{{ previous }}"
+    >
+      <p>{{ nav_previous.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ previous }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+
+  {% if nav_next.url %}
+    <a
+      href="{{ site.baseurl }}{{ nav_next.url }}"
+      class="btn btn-outline-primary"
+      aria-label="{{ next }}"
+    >
+      <p>{{ nav_next.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ next }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+</nav>
