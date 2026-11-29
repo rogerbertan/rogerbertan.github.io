@@ -1,0 +1,36 @@
+---
+layout: page
+# All the Tags of posts.
+---
+
+{% comment %}
+  Copiado de jekyll-theme-chirpy v7.6.0 (_layouts/tags.html).
+{% endcomment %}
+
+{% include lang.html %}
+{% assign i18n_prefix = site.data.i18n[lang].prefix %}
+
+<div id="tags" class="d-flex flex-wrap mx-xl-2">
+  {% assign tags = '' | split: '' %}
+  {% for t in site.tags %}
+    {% assign tag_lang_posts = t[1] | where: 'lang', lang %}
+    {% if tag_lang_posts.size > 0 %}
+      {% assign tags = tags | push: t[0] %}
+    {% endif %}
+  {% endfor %}
+
+  {% assign sorted_tags = tags | sort_natural %}
+
+  {% for t in sorted_tags %}
+    {% assign tag_lang_posts = site.tags[t] | where: 'lang', lang %}
+    <div>
+      <a
+        class="tag"
+        href="{{ t | slugify | url_encode | prepend: '/tags/' | prepend: i18n_prefix | append: '/' | relative_url }}"
+      >
+        {{ t -}}
+        <span class="text-muted">{{ tag_lang_posts.size }}</span>
+      </a>
+    </div>
+  {% endfor %}
+</div>
