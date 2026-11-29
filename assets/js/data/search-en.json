@@ -1,0 +1,6 @@
+---
+layout: compress
+swcache: true
+---
+
+{% include i18n/search-data.json lang='en' %}

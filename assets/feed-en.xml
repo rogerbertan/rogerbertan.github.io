@@ -1,0 +1,6 @@
+---
+layout: compress
+permalink: /en/feed.xml
+---
+
+{% include i18n/feed.xml lang='en' %}
