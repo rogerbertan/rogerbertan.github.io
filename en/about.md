@@ -5,14 +5,14 @@ icon: fas fa-info-circle
 order: 4
 tab: true
 ref: about
-description: "I'm Roger Bertan, a software engineer at Altadia Group. I write about backend, architecture and what I learn along the way."
+description: "I'm Roger Bertan, a software engineer at PicPay. I write about backend, architecture and what I learn along the way."
 permalink: /en/about/
 ---
 
-I'm Roger Bertan, a software engineer at Altadia Group, in Santa Catarina, Brazil.
+I'm Roger Bertan, a software engineer at PicPay.
 
-In my daily work I use Java, Spring Boot and Go to build microservices and REST
-APIs for on-premise and AWS environments. I like systems that are easy to
+In my daily work I use Kotlin, Java and Spring Boot to build microservices and
+REST APIs on AWS. I like systems that are easy to
 understand once they are finished, and I prefer the solution that solves the
 problem over the most complex one.
 
@@ -21,13 +21,13 @@ reasons behind them, and what worked in production and what did not.
 
 ## Technologies
 
-**Languages:** Java and Go
+**Languages:** Kotlin and Java
 
 **Backend:** Spring Boot, Clean Architecture, REST APIs, microservices
 
 **Data and messaging:** PostgreSQL, Redis, MongoDB, Kafka, RabbitMQ
 
-**Infrastructure:** AWS, Docker, Kubernetes, Terraform, GitHub Actions
+**Infrastructure:** AWS, Docker, Kubernetes, Terraform, GitHub Actions, ArgoCD, Dynatrace
 
 ## Where to find me
 
